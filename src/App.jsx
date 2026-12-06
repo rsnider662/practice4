@@ -1,18 +1,24 @@
 import { Routes, Route } from 'react-router'
-import HomePage from './pages/HomePage.jsx'
-import BooksPage from './pages/BooksPage.jsx'
-import BookPage from './pages/BookPage.jsx'
+import Menu from './Menu'
+import CatalogPage from './CatalogPage.jsx'
+import FavoritesPage from './FavoritesPage.jsx'
+import BookPage from "./BookPage.jsx"
+// import Library from './Library.jsx'
+// import HomePage from './pages/HomePage.jsx'
+// import BooksPage from './pages/BooksPage.jsx'
 import Layout from './components/Layout.jsx'
 
 export default function App() {
-  return (
+  return <>
+    <Menu />
     <Routes>
-      <Route element={<Layout />}>
-        <Route path={'/'} element={<HomePage />} />
-        <Route path={'/books'} element={<BooksPage />} />
-        <Route path={'/books/:id'} element={<BookPage />} />
-        <Route path={'*'} element={"Страница не найдена"} />
-      </Route>
+      <Route path='/' element={<CatalogPage />} />
+      <Route path='favorites' element={<FavoritesPage />} />
+      {/* <Route path={'/'} element={<Library />} /> */}
+      {/* <Route path={'/'} element={<HomePage />} /> */}
+      {/* <Route path={'/books'} element={<BooksPage />} /> */}
+      <Route path='/books/:id' element={<BookPage />} />
+      <Route path='*' element={"Страница не найдена"} />
     </Routes>
-  )
+  </>
 }
